@@ -20,7 +20,7 @@ For a bug that looks exploitable beyond a crash, such as a controllable heap ove
 
 - Close a report that isn't a vulnerability as defined in SECURITY.md, saying why. The reporter is free to reopen it as a regular issue.
 
-- Rescore every accepted advisory with our own CVSS 3.1 vector and a one-line justification, and say in the advisory when it differs from the reporter's. AI does the scoring and the maintainer approves it: there are too many AI-found reports to score by hand.
+- Rescore every accepted advisory with our own CVSS 3.1 vector and a one-line justification, and say in the advisory when it differs from the reporter's. AI does the scoring and the maintainer approves it: there are too many AI-found reports to score by hand. Score a library bug for the reasonable worst case, a service that processes untrusted files unattended: a crafted-file bug is `AV:N/AC:L/PR:N/UI:N`. A documented setting that the bug needs, such as recovery disabled or a particular crypto provider, doesn't raise the attack complexity.
 
 - Request a CVE through GitHub for each accepted advisory when it's accepted. This is best effort: if a request produces nothing, don't follow up, since a fix matters far more than its CVE. Other CVE Numbering Authorities sometimes assign CVEs to published qpdf advisories without asking; VulnCheck assigned CVE-2026-147285 to GHSA-248r-xqc3-9538. When a CVE appears, add it to the release notes and, where GitHub allows, to the advisory.
 
@@ -46,7 +46,7 @@ For a bug that looks exploitable beyond a crash, such as a controllable heap ove
 
 - Accept the advisory when triage confirms the bug (see "Triage").
 
-- Once the fix is on main, add a "Fix" section to the advisory's description, before the proof of concept: "Fixed in qpdf X by commit <full hash> (<commit title>). <What the fix does.> Notes for packagers: the fix is that single commit, which can be backported to earlier versions. Its code changes apply cleanly to <versions>; conflicts are limited to release notes and the test suite." Check the backport claim by cherry-picking the commit onto earlier release tags. Correct the reporter's description where the analysis found otherwise, such as the root cause or the affected versions.
+- Once the fix is on main, add a "Fix" section to the advisory's description, before the proof of concept: "Fixed by commit <full hash> (<commit title>). The fix will be in the next qpdf release, expected soon; its version will be added here at that time. <What the fix does.> Notes for packagers: the fix is that single commit, which can be backported to earlier versions. Its code changes apply cleanly to <versions>; conflicts are limited to release notes and the test suite." Check the backport claim by cherry-picking the commit onto earlier release tags. Correct the reporter's description where the analysis found otherwise, such as the root cause or the affected versions.
 
 - Right after the release that contains the fix is out, set the patched version and publish the advisory.
 
@@ -54,4 +54,4 @@ For a bug that looks exploitable beyond a crash, such as a controllable heap ove
 
 ## At Release
 
-When a release is prepared, every advisory fixed since the previous release has its release-note bullet, with its CVE if it has one, and its advisory has its Fix section and a correct affected range. After the release is out, each such advisory has its patched version set, is published, and its reporter has been told.
+When a release is prepared, every advisory fixed since the previous release has its release-note bullet, with its CVE if it has one, and its advisory has its Fix section and a correct affected range. After the release is out, each such advisory's Fix section names the release, its patched version is set, it is published, and its reporter has been told.
