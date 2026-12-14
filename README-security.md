@@ -54,4 +54,6 @@ For a bug that looks exploitable beyond a crash, such as a controllable heap ove
 
 ## At Release
 
-When a release is prepared, every advisory fixed since the previous release has its release-note bullet, with its CVE if it has one, and its advisory has its Fix section and a correct affected range. After the release is out, each such advisory's Fix section names the release, its patched version is set, it is published, and its reporter has been told.
+When a release is prepared, first re-read every advisory we have treated as done: fixed on main, closed, or published since the previous release. Look for comments, and changes to the description, made after we last acted on it. Reporters often add information after a fix, and a fix can turn out to be incomplete. An advisory with such news isn't done. Resolve the news before the release, or hold that advisory back from publication and bring it to the maintainer. A published advisory whose fix turns out to be incomplete also goes to the maintainer.
+
+Then every advisory fixed since the previous release has its release-note bullet, with its CVE if it has one, and its advisory has its Fix section and a correct affected range. After the release is out, each such advisory's Fix section names the release, its patched version is set, it is published, and its reporter has been told.
